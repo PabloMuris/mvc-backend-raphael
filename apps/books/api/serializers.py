@@ -46,29 +46,3 @@ class BookLoanSerializer(serializers.Serializer):
     
 
 
-"""class UserSimpleSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = User
-        fields = ['id', 'username', 'first_name', 'email']
-
-class BookLoanNestedSerializer(serializers.ModelSerializer):
-    # Declaramos os campos usando os serializers para forçar o aninhamento
-    book = BookSerializer(read_only=True)
-    user = UserSimpleSerializer(read_only=True)
-
-    class Meta:
-        model = BookLoan
-        fields = ['id', 'book', 'user', 'loaned_at', 'returned_at']
-        """
-
-
-""" class BookLoanIdSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = BookLoan
-        # O DRF mapeia automaticamente as ForeignKeys (book e user) 
-        # para PrimaryKeyRelatedField, lidando apenas com os IDs.
-        fields = ['id', 'book', 'user', 'loaned_at', 'returned_at']
-        
-        # read_only_fields substitui a necessidade de declarar o campo 
-        # apenas para passar read_only=True
-        read_only_fields = ['loaned_at']"""
